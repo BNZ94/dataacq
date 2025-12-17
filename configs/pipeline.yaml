@@ -1,0 +1,103 @@
+# Pipeline Configuration
+# =====================
+
+paths:
+  base_dir: "data"
+  raw_pdfs: "data/raw_pdfs"
+  extracted_images: "data/extracted_images"
+  clean_site_plans: "data/clean_site_plans"
+  qa_samples: "data/qa_samples"
+  logs: "data/logs"
+
+download:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 SitePlanBot/1.0"
+  timeout_sec: 30
+  retries: 3
+  retry_delay_sec: 5
+  sleep_min_sec: 1.0
+  sleep_max_sec: 3.0
+  max_pdfs_per_source: 50
+  max_pdf_size_mb: 100
+  chunk_size_bytes: 8192
+
+extraction:
+  min_image_px: 100
+  supported_formats:
+    - "png"
+    - "jpeg"
+    - "jpg"
+  prefer_embedded: true
+  fallback_render_dpi: 150
+  max_images_per_pdf: 500
+
+classification:
+  model_name: "openai/clip-vit-base-patch32"
+  threshold: 0.15
+  batch_size: 16
+  device: "cpu"  # or "cuda" if available
+  
+  positive_texts:
+    - "architectural site plan"
+    - "building site plan drawing"
+    - "property site plan with buildings"
+    - "site layout plan"
+    - "site development plan"
+    - "land development plan"
+    - "building footprint plan"
+    - "architectural floor plan view from above"
+    - "property boundary with structures"
+    - "construction site plan"
+    
+  negative_texts:
+    - "company logo"
+    - "signature"
+    - "chart graph"
+    - "pie chart"
+    - "bar chart"
+    - "table spreadsheet"
+    - "photograph of people"
+    - "portrait photo"
+    - "text document"
+    - "decorative border"
+    - "header footer"
+    - "watermark"
+    - "stamp seal"
+    - "QR code barcode"
+    - "icon clipart"
+
+cleaning:
+  output_format: "png"
+  target_size: 1024
+  jpeg_quality: 95
+  padding_color: [255, 255, 255]  # white
+  dedupe_phash_dist: 8
+  min_final_size: 64
+  max_aspect_ratio: 5.0
+
+mongo:
+  uri_env_var: "MONGO_URI"
+  default_uri: "mongodb://localhost:27017"
+  db_name: "siteplan_dataset"
+  collection_name: "site_plans"
+  
+  indexes:
+    - field: "source_name"
+      type: "ascending"
+    - field: "classification.label"
+      type: "ascending"
+    - field: "source.pdf_url"
+      type: "ascending"
+    - field: "timestamps.processed_at"
+      type: "descending"
+
+qa:
+  sample_size: 50
+  random_seed: 42
+  report_format: "json"  # or "markdown"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  file_rotation: "daily"
+  max_log_files: 30

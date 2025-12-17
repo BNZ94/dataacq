@@ -1,0 +1,188 @@
+# County/City Sources Configuration
+# ==================================
+# Each source defines where to crawl for meeting agenda PDFs
+
+sources:
+  # Test source with known working PDFs - IRS forms (guaranteed to have direct PDF links)
+  - name: test-pdf-source
+    start_urls:
+      - "https://www.irs.gov/forms-instructions"
+    pdf_link_regex: ".*\\.pdf(\\?.*)?$"
+    dynamic: false
+    max_pages: 1
+    description: "Test source - IRS forms (guaranteed to have direct PDF links)"
+    deny_url_regexes: []
+
+  - name: colusa-county-ca
+    start_urls:
+      - "https://www.countyofcolusaca.gov/142/Planning-Commission"
+    pdf_link_regex: ".*\\.pdf(\\?.*)?$"
+    dynamic: false
+    max_pages: 5
+    description: "Colusa County, CA - Planning Commission"
+    # Deny document viewer pages that return HTML, not actual PDFs
+    deny_url_regexes:
+      - "/DocumentCenter/View/"
+      - "\\?bidId="
+
+  - name: palm-beach-fl
+    start_urls:
+      - "https://discover.pbc.gov/pzb/planning/pages/planning-commission-agendas-minutes.aspx"
+    pdf_link_regex: ".*(agenda|packet|meeting|minutes).*\\.pdf$"
+    dynamic: true
+    max_pages: 5
+    description: "Palm Beach County, FL - Planning Commission"
+
+  - name: hillsborough-fl
+    start_urls:
+      - "https://planhillsborough.org/planning-commission-agendas/"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: false
+    max_pages: 5
+    description: "Hillsborough County, FL - Planning Commission"
+
+  - name: whitman-county-wa
+    start_urls:
+      - "https://www.whitmancounty.gov/521/Planning-Commission-PC"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: false
+    max_pages: 5
+    description: "Whitman County, WA - Planning Commission"
+
+  - name: santa-fe-nm
+    start_urls:
+      - "https://www.santafecountynm.gov/committees/cpc"
+    pdf_link_regex: ".*(agenda|packet|meeting).*\\.pdf$"
+    dynamic: false
+    max_pages: 5
+    description: "Santa Fe County, NM - County Planning Commission"
+
+  - name: lincoln-county-sd
+    start_urls:
+      - "https://www.lincolncountysd.gov/311/Agendas-Minutes"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: false
+    max_pages: 5
+    description: "Lincoln County, SD - Agendas & Minutes"
+
+  - name: bonner-county-id
+    start_urls:
+      - "https://www.bonnercountyid.gov/meetings"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: true
+    max_pages: 5
+    description: "Bonner County, ID - Meetings"
+
+  - name: la-county-ca
+    start_urls:
+      - "https://lacounty.gov/agenda-center"
+    pdf_link_regex: ".*(agenda|packet).*\\.pdf$"
+    dynamic: true
+    max_pages: 5
+    description: "Los Angeles County, CA - Agenda Center"
+
+  - name: maricopa-county-az
+    start_urls:
+      - "https://www.maricopa.gov/AgendaCenter"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: true
+    max_pages: 5
+    description: "Maricopa County, AZ - Agenda Center"
+
+  - name: cook-county-il
+    start_urls:
+      - "https://www.cookcountyil.gov/meeting-documents"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: true
+    max_pages: 5
+    description: "Cook County, IL - Meeting Documents"
+
+  - name: king-county-wa
+    start_urls:
+      - "https://www.kingcounty.gov/agenda-center"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: true
+    max_pages: 5
+    description: "King County, WA - Agenda Center"
+
+  - name: orange-county-ca
+    start_urls:
+      - "https://www.ocgov.com/gov/clerk/agenda"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: false
+    max_pages: 5
+    description: "Orange County, CA - Clerk Agenda"
+
+  - name: harris-county-tx
+    start_urls:
+      - "https://agenda.harriscountytx.gov"
+    pdf_link_regex: ".*(agenda|packet|meeting).*\\.pdf$"
+    dynamic: true
+    max_pages: 5
+    description: "Harris County, TX - Agenda"
+
+  - name: wayne-county-mi
+    start_urls:
+      - "https://www.waynecounty.com/elected/commission/meetings.aspx"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: false
+    max_pages: 5
+    description: "Wayne County, MI - Commission Meetings"
+
+  - name: travis-county-tx
+    start_urls:
+      - "https://agenda.traviscountytx.gov"
+    pdf_link_regex: ".*(agenda|packet).*\\.pdf$"
+    dynamic: true
+    max_pages: 5
+    description: "Travis County, TX - Agenda"
+
+  - name: san-diego-county-ca
+    start_urls:
+      - "https://www.sandiegocounty.gov/content/sdc/bos/agenda.html"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: false
+    max_pages: 5
+    description: "San Diego County, CA - Board of Supervisors Agenda"
+
+  - name: bexar-county-tx
+    start_urls:
+      - "https://www.bexar.org/1490/Meeting-Documents"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: false
+    max_pages: 5
+    description: "Bexar County, TX - Meeting Documents"
+
+  - name: clark-county-nv
+    start_urls:
+      - "https://www.clarkcountynv.gov/agenda_center"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: true
+    max_pages: 5
+    description: "Clark County, NV - Agenda Center"
+
+  - name: multnomah-county-or
+    start_urls:
+      - "https://www.multco.us/agenda"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: true
+    max_pages: 5
+    description: "Multnomah County, OR - Agenda"
+
+  - name: allegheny-county-pa
+    start_urls:
+      - "https://alleghenycounty.us/agenda"
+    pdf_link_regex: ".*\\.(pdf|PDF)$"
+    dynamic: true
+    max_pages: 5
+    description: "Allegheny County, PA - Agenda"
+
+# Default settings applied to all sources unless overridden
+defaults:
+  pdf_link_regex: ".*\\.(pdf|PDF)$"
+  dynamic: false
+  max_pages: 5
+  follow_links: true
+  link_patterns:
+    - ".*(agenda|packet|meeting|minutes|planning).*"
+    - ".*\\d{4}.*"  # Year patterns
